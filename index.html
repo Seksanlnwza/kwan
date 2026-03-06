@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ของขวัญสำหรับคุณ</title><style>
+
+body{
+margin:0;
+font-family:sans-serif;
+text-align:center;
+background:linear-gradient(135deg,#ff4d6d,#ff8fab,#ffc2d1);
+min-height:100vh;
+overflow:hidden;
+color:white;
+}
+
+/* หน้าแรก */
+
+#first{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+padding:20px;
+}
+
+#first h2{
+font-size:26px;
+margin-bottom:10px;
+}
+
+#first p{
+font-size:18px;
+}
+
+.gift{
+font-size:120px;
+cursor:pointer;
+animation:shake 1s infinite;
+}
+
+@keyframes shake{
+0%{transform:rotate(0deg);}
+25%{transform:rotate(6deg);}
+50%{transform:rotate(-6deg);}
+75%{transform:rotate(6deg);}
+100%{transform:rotate(0deg);}
+}
+
+/* หน้าที่สอง */
+
+#second{
+display:none;
+padding:30px 20px;
+}
+
+/* รูปแมว */
+
+.cat{
+width:80%;
+max-width:280px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* ข้อความ */
+
+#text{
+font-size:24px;
+margin-top:20px;
+min-height:40px;
+}
+
+/* ปุ่ม */
+
+button{
+margin-top:20px;
+padding:12px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+cursor:pointer;
+}
+
+/* หัวใจ */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:24px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-110vh)}
+}
+
+/* กลีบกุหลาบ */
+
+.petal{
+position:fixed;
+top:-20px;
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0)}
+100%{transform:translateY(110vh)}
+}
+
+</style></head><body><div id="first"><h2>มีของขวัญเล็ก ๆ ให้คุณ</h2><div class="gift" onclick="openGift()">🎁</div><p>กดรับของขวัญ</p></div><div id="second"><img class="cat" src="https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyMzl6ZXpwbWEwdzN4ZDE0bTNjaDk3cWlreXMyMmx6Z2g3eDFyMXF5OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Zl7u48zLVFgLpRwq6f/giphy.gif"><div id="text"></div><button onclick="alert('ดีใจที่คุณรับดอกไม้ :)')">สำหรับขวัญข้าว 🌹</button>
+
+</div><script>
+
+function openGift(){
+
+document.getElementById("first").style.display="none"
+document.getElementById("second").style.display="block"
+
+typeText("ดอกไม้ให้ขวัญข้าวงับ :)")
+
+setInterval(createHeart,500)
+setInterval(createPetal,400)
+
+}
+
+function typeText(text){
+
+let i=0
+
+function typing(){
+
+if(i<text.length){
+document.getElementById("text").innerHTML+=text.charAt(i)
+i++
+setTimeout(typing,80)
+}
+
+}
+
+typing()
+
+}
+
+function createHeart(){
+
+let heart=document.createElement("div")
+heart.className="heart"
+heart.innerHTML="❤️"
+heart.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},6000)
+
+}
+
+function createPetal(){
+
+let petal=document.createElement("div")
+petal.className="petal"
+petal.innerHTML="🌹"
+petal.style.left=Math.random()*100+"vw"
+petal.style.animationDuration=(Math.random()*3+3)+"s"
+
+document.body.appendChild(petal)
+
+setTimeout(()=>{
+petal.remove()
+},6000)
+
+}
+
+</script></body>
+</html>
